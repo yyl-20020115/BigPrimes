@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "BigPrimes": {
+      "commandName": "Project",
+      "workingDirectory": "E:\\Working\\BigPrimes"
+    }
+  }
+}
