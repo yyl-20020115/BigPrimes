@@ -9,4 +9,8 @@
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="primes-binary.dat" />
+  </ItemGroup>
+
 </Project>
