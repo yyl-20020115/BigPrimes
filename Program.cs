@@ -2,7 +2,7 @@
 
 internal class Program
 {
-    //prime number blow 2G-1
+    //prime number blow 2G-1:((1)*(even number:2) + (1G-1)*(odd numbers)) * 4(bytes/number)=4G
     static bool IsPrime(long number)
     {
         if (number <= 1) return false;
