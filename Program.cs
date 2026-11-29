@@ -18,13 +18,13 @@ internal class Program
     }
     static void Main(string[] args)
     {
-        var filePath = "primes-binary.dat";
+        var filePath = args.Length > 0 ? args[0] : "primes-binary.dat";
         long max = int.MaxValue;
         using var stream = new FileStream(filePath, FileMode.Create, FileAccess.Write, FileShare.Read);
         //2G Prime Numbers
         var count = 0L;
         //边界必须包含max，否则最后一个max可能是质数，没写入
-        for (var i = 2L; i<=max ; i = (i == 2 ? 3 : i + 2))
+        for (var i = 2L; i <= max; i = (i == 2 ? 3 : i + 2))
         {
             //把质数按照正数存储，其它按照负数存储
             //正负0都是正数，为节省空间，只存奇数，不存任何偶数
@@ -36,7 +36,7 @@ internal class Program
                 throw new Exception($"bytes.Length != {sizeof(long)}");
             }
             //只写入int的前4个字节，节省空间
-            stream.Write(bytes,0,sizeof(int));
+            stream.Write(bytes, 0, sizeof(int));
             count += sizeof(int);
             if (i % ushort.MaxValue == 0)
             {
