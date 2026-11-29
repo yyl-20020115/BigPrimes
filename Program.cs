@@ -19,24 +19,25 @@ internal class Program
     static void Main(string[] args)
     {
         var filePath = "primes-binary.dat";
-        int max = int.MaxValue;
+        long max = int.MaxValue;
         using var stream = new FileStream(filePath, FileMode.Create, FileAccess.Write, FileShare.Read);
         //2G Prime Numbers
         var count = 0L;
-        for (var i = 2; i<=max ; i = (i == 2 ? 3 : i + 2))
+        //边界必须包含max，否则最后一个max可能是质数，没写入
+        for (var i = 2L; i<=max ; i = (i == 2 ? 3 : i + 2))
         {
             //把质数按照正数存储，其它按照负数存储
             //正负0都是正数，为节省空间，只存奇数，不存任何偶数
             //但第一个应该是1的地方，是2
             var j = IsPrime(i) ? i : -i;
             var bytes = BitConverter.GetBytes(j);
-            stream.Write(bytes);
-            if(bytes.Length != 4)
+            if (bytes.Length != sizeof(long))
             {
-                throw new Exception("bytes.Length != 4");
+                throw new Exception($"bytes.Length != {sizeof(long)}");
             }
-            count +=bytes.Length;
-
+            //只写入int的前4个字节，节省空间
+            stream.Write(bytes,0,sizeof(int));
+            count += sizeof(int);
             if (i % ushort.MaxValue == 0)
             {
                 Console.WriteLine($"{count} bytes, {((100.0 * i) / max)}% done");
